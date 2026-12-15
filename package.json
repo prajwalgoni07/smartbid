@@ -1,0 +1,28 @@
+{
+  "name": "smartbid",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "SmartBid - Smart Online Auction System",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "tsx src/server.ts",
+    "dev": "tsx watch src/server.ts",
+    "reset": "node -e \"require('fs').rmSync('data',{recursive:true,force:true})\"",
+    "test": "tsx --test tests/auction.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "socket.io": "^4.8.4",
+    "tsx": "^4.23.16"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.12",
+    "socket.io-client": "^4.8.4",
+    "typescript": "^7.0.2"
+  }
+}

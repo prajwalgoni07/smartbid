@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SmartBid — Smart Online Auction System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#/"><span class="mark"></span>SmartBid</a>
+    <span id="status" class="status off"><i></i><b>Connecting</b></span>
+    <div class="spacer"></div>
+    <label class="switcher">Acting as <select id="userSelect" aria-label="Switch user"></select></label>
+    <button class="btn ghost" id="newUser">+ User</button>
+    <div class="wallet" id="wallet"></div>
+  </header>
+
+  <main>
+    <section id="market">
+      <div class="hero">
+        <div>
+          <h1>Every bid, <em>live.</em></h1>
+          <p>Real-time lots with proxy bidding and anti-sniping protection.</p>
+        </div>
+        <button class="btn primary" id="listItem">List an Item</button>
+      </div>
+      <div class="telemetry" id="telemetry"></div>
+      <div class="filters">
+        <input id="search" type="search" placeholder="Search lots…" aria-label="Search" />
+        <select id="category" aria-label="Category"></select>
+        <div class="tabs" id="tabs"></div>
+      </div>
+      <div class="grid" id="grid"></div>
+    </section>
+    <section id="room" hidden></section>
+  </main>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <dialog id="listingDialog" class="drawer">
+    <form id="listingForm">
+      <header><h2>List an item</h2><button type="button" class="btn ghost" data-close>Close</button></header>
+      <label>Title<input name="title" required minlength="3" maxlength="80" /></label>
+      <div class="row">
+        <label>Category<select name="category"></select></label>
+        <label>Duration<select name="duration"></select></label>
+      </div>
+      <label>Description<textarea name="description" rows="3" required minlength="3" maxlength="600"></textarea></label>
+      <label>Image URL<input name="imageUrl" placeholder="https://… or pick a preset" /></label>
+      <div class="presets" id="presets"></div>
+      <div class="row">
+        <label>Starting price ($)<input name="startingPrice" type="number" min="1" step="0.01" value="100" required /></label>
+        <label>Min increment ($)<input name="minIncrement" type="number" min="1" step="0.01" value="10" required /></label>
+      </div>
+      <label>Strategy
+        <select name="strategy"><option value="standard">Standard</option><option value="reserve">Reserve Price</option></select>
+      </label>
+      <label id="reserveField" hidden>Secret reserve price ($)<input name="reservePrice" type="number" min="1" step="0.01" /></label>
+      <label class="check"><input type="checkbox" name="useBuyNow" /> Offer Buy-It-Now</label>
+      <label id="buyNowField" hidden>Buy Now price ($)<input name="buyNowPrice" type="number" min="1" step="0.01" /></label>
+      <label class="check"><input type="checkbox" name="anti" checked /> Anti-sniping (+30s on late bids)</label>
+      <p class="error" data-error></p>
+      <div class="row">
+        <button class="btn ghost" name="mode" value="draft">Save draft</button>
+        <button class="btn primary" name="mode" value="publish">Publish live</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="userDialog">
+    <form id="userForm">
+      <header><h2>Create user</h2><button type="button" class="btn ghost" data-close>Close</button></header>
+      <label>Name<input name="name" required minlength="2" maxlength="40" /></label>
+      <label>Email (optional)<input name="email" type="email" /></label>
+      <div class="row">
+        <label>Role<select name="role"><option>BIDDER</option><option>SELLER</option></select></label>
+        <label>Starting balance ($)<input name="balance" type="number" min="0" max="100000" value="5000" /></label>
+      </div>
+      <p class="error" data-error></p>
+      <button class="btn primary">Create and switch</button>
+    </form>
+  </dialog>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
